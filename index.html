@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Cutie 💖</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  height:100vh;
+  overflow:hidden;
+  background:radial-gradient(circle at top,#3a0024,#12010f 70%);
+  font-family:"Poppins",system-ui;
+  color:white;
+}
+
+/* 🌊 NEON WAVES */
+.neon-waves{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+}
+.neon-waves path{
+  fill:none;
+  stroke:#ff2b6d;
+  stroke-width:4.5;
+  opacity:.85;
+  filter:
+    drop-shadow(0 0 15px #ff2b6d)
+    drop-shadow(0 0 40px #ff5fa2);
+  animation:waveMove linear infinite;
+}
+.neon-waves path:nth-child(1){animation-duration:18s}
+.neon-waves path:nth-child(2){animation-duration:22s;opacity:.6}
+.neon-waves path:nth-child(3){animation-duration:26s;opacity:.4}
+.neon-waves path:nth-child(4){animation-duration:30s;opacity:.3}
+
+@keyframes waveMove{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* 🐱 MAIN IMAGE */
+#mainImage{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-60%);
+  width:180px;
+  filter:drop-shadow(0 0 25px #ff5fa2);
+  animation:mainFloat 6s ease-in-out infinite;
+  z-index:1;
+  pointer-events:none;
+}
+@keyframes mainFloat{
+  0%,100%{transform:translate(-50%,-60%)}
+  50%{transform:translate(-50%,-65%)}
+}
+
+/* 💖 FLOATING ELEMENTS */
+.float{
+  position:absolute;
+  animation:floatUp linear infinite;
+  opacity:.85;
+  pointer-events:none;
+}
+@keyframes floatUp{
+  from{transform:translateY(110vh);opacity:0}
+  to{transform:translateY(-130vh);opacity:1}
+}
+
+/* 💬 FLOATING TEXT */
+.float-text{
+  color:#ff9acb;
+  font-weight:600;
+  text-shadow:0 0 12px #ff5fa2;
+}
+
+/* 🐱 FLOATING IMAGES */
+.float-img{
+  width:70px;
+  filter:drop-shadow(0 0 12px #ff5fa2);
+}
+
+/* 🔙 GO BACK */
+#backBtn{
+  position:fixed;
+  top:15px;
+  left:15px;
+  padding:8px 16px;
+  border-radius:30px;
+  background:rgba(255,43,109,.25);
+  border:1px solid #ff2b6d;
+  color:white;
+  cursor:pointer;
+  font-size:14px;
+  z-index:1000;
+  backdrop-filter:blur(6px);
+  transition:.3s;
+}
+#backBtn:hover{box-shadow:0 0 25px #ff5fa2}
+
+/* 💗 LOVE BUTTON */
+#loveBtn{
+  position:absolute;
+  bottom:70px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:16px 40px;
+  border:none;
+  border-radius:50px;
+  background:#ff2b6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 30px #ff2b6d;
+  transition:.35s ease;
+  z-index:2;
+}
+#loveBtn:hover{
+  transform:translateX(-50%) scale(1.1) translateY(-4px);
+  box-shadow:0 0 60px #ff5fa2;
+}
+
+/* 🎵 MUSIC CONTROL */
+#musicControl{
+  position:fixed;
+  left:15px;
+  bottom:15px;
+  background:rgba(0,0,0,.6);
+  padding:10px 14px;
+  border-radius:20px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  z-index:999;
+}
+#musicControl button{
+  background:none;
+  border:none;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+}
+#musicControl input{width:90px}
+
+/* 💥 POPUP */
+#popup{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(6px);
+  opacity:0;
+  pointer-events:none;
+  transition:.3s ease;
+  z-index:10;
+}
+#popup.show{
+  opacity:1;
+  pointer-events:auto;
+}
+.popup-box{
+  max-width:720px;
+  width:90%;
+  padding:35px;
+  border-radius:30px;
+  background:linear-gradient(135deg,rgba(255,43,109,.25),rgba(120,0,60,.25));
+  border:2px solid #ff2b6d;
+  box-shadow:0 0 60px #ff2b6d;
+  text-align:center;
+}
+.popup-box h1{
+  font-size:42px;
+  margin-bottom:15px;
+}
+.popup-box p{
+  font-size:18px;
+  line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔙 -->
+<button id="backBtn">← GO BACK</button>
+
+<!-- 🌊 WAVES -->
+<svg class="neon-waves" viewBox="0 0 2400 600" preserveAspectRatio="none">
+  <path d="M0 200 Q300 100 600 200 T1200 200 T1800 200 T2400 200"/>
+  <path d="M0 320 Q300 420 600 320 T1200 320 T1800 320 T2400 320"/>
+  <path d="M0 440 Q300 340 600 440 T1200 440 T1800 440 T2400 440"/>
+  <path d="M0 560 Q300 460 600 560 T1200 560 T1800 560 T2400 560"/>
+</svg>
+
+<!-- 🐱 MAIN IMAGE -->
+<img src="cat-flowers.gif" id="mainImage">
+
+<button id="loveBtn">TAP IF U LOVE ME 😚</button>
+
+<!-- 🎵 -->
+<audio id="song" src="Sahiba(KoshalWorld.Com).mp3"></audio>
+<div id="musicControl">
+  <button id="playPause">⏸</button>
+  <input type="range" min="0" max="1" step="0.01" value="0.5" id="volume">
+</div>
+
+<!-- 💥 POPUP -->
+<div id="popup">
+  <div class="popup-box">
+    <h1>CUTTIIE PANDA</h1>
+    <p>
+      I don’t just like you, I’m totally, helplessly, stupidly in love with you 💞<br><br>
+      Please take care of yourself, because my whole world hides in your smile 🌍<br><br>
+      My heart melts every time I think of you 🫶<br><br>
+      I don’t want someone — I want <b>YOU</b>, always you ♾️<br><br>
+      <b>I LOVEE YOUU SOOO MUCHHH &lt;3</b> 💌
+    </p>
+  </div>
+</div>
+
+<script>
+const hearts=["💖","💗","💘","💝","💕","❤️","🩷"];
+for(let i=0;i<30;i++){
+  const d=document.createElement("div");
+  d.className="float";
+  d.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+  d.style.left=Math.random()*100+"vw";
+  d.style.fontSize=16+Math.random()*22+"px";
+  d.style.animationDuration=6+Math.random()*7+"s";
+  document.body.appendChild(d);
+}
+
+const words=[
+ "YOU MY CUTIIE POTATOTII BBG",
+ "CUTTIIE PANDA",
+ "POOKIE TENZZ",
+ "NAKHREE WALI MADAM <33"
+];
+for(let i=0;i<16;i++){
+  const t=document.createElement("div");
+  t.className="float float-text";
+  t.innerText=words[Math.floor(Math.random()*words.length)];
+  t.style.left=Math.random()*100+"vw";
+  t.style.fontSize=12+Math.random()*10+"px";
+  t.style.animationDuration=7+Math.random()*7+"s";
+  document.body.appendChild(t);
+}
+
+const imgs=["cute-cats.gif","a.gif","munch-face.gif"];
+for(let i=0;i<12;i++){
+  const img=document.createElement("img");
+  img.src=imgs[Math.floor(Math.random()*imgs.length)];
+  img.className="float float-img";
+  img.style.left=Math.random()*100+"vw";
+  img.style.animationDuration=9+Math.random()*8+"s";
+  document.body.appendChild(img);
+}
+
+const song=document.getElementById("song");
+song.volume=.5;
+volume.oninput=e=>song.volume=e.target.value;
+playPause.onclick=()=>song.paused?song.play():song.pause();
+
+loveBtn.onclick=()=>{
+  popup.classList.add("show");
+  song.play();
+};
+backBtn.onclick=()=>{
+  popup.classList.remove("show");
+  song.pause();
+};
+</script>
+
+</body>
+</html>
